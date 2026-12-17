@@ -1,0 +1,14 @@
+{
+  "name": "music-lab",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Music Lab — Roadschool Atlas: see & hear the math of music in 3D (WebGPU) + Web Audio",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "npm --workspace=@music-lab/hub run dev",
+    "build": "npm --workspace=@music-lab/hub run build",
+    "test": "npm --workspace=@music-lab/core run test",
+    "typecheck": "npm --workspace=@music-lab/core run typecheck"
+  },
+  "engines": { "node": ">=22.18" }
+}
