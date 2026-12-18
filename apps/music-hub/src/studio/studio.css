@@ -1,5 +1,5 @@
 /* Studio: a scrollable reference page over the (still mounted) 3D canvas. */
-.studio { position: absolute; inset: 0; padding-top: 3.4rem; overflow: auto; background: rgba(2, 6, 23, 0.94); }
+.studio { position: absolute; inset: 0; padding-top: 4.4rem; overflow: auto; background: rgba(2, 6, 23, 0.94); }
 .studio-screen { max-width: 940px; margin: 0 auto; padding: 0.5rem 1rem 3rem; display: grid; gap: 0.7rem; }
 .studio-tabs { display: flex; gap: 0.4rem; }
 .studio-tabs button { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.55rem; font-weight: 800; cursor: pointer; }

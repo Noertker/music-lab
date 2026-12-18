@@ -52,7 +52,7 @@ export function ScalesTab({ keyName, width }: { keyName: string; width: number }
             </span>
           ))}
         </div>
-        <p className="tiny">Pentatonic is the major scale minus degrees 4 and 7, so there are no "wrong" notes over the song's chords.</p>
+        <p className="tiny">Pentatonic is the major scale minus degrees 4 and 7, the two notes most likely to clash, so it is the safest scale to jam with over the song's chords.</p>
       </section>
     </>
   );

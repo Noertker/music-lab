@@ -147,7 +147,7 @@ export default function App() {
           ))}
         </nav>
         <div className="controls">
-          <select
+          {mode === "lab" && <select
             value={tier}
             onChange={e => {
               setTier(e.target.value as Tier);
@@ -156,8 +156,8 @@ export default function App() {
             aria-label="Learning tier"
           >
             {TIERS.map(t => <option key={t} value={t}>{TIER_LABELS[t]}</option>)}
-          </select>
-          {mastery && (
+          </select>}
+          {mode === "lab" && mastery && (
             <span className="pill" title="Mastery for this skill (0-100) and hint-free streak">
               ⭐ {mastery.mastery_score}{mastery.streak > 0 ? ` · 🔥${mastery.streak}` : ""}
             </span>
@@ -174,7 +174,7 @@ export default function App() {
           >
             Graphics: {graphics === "low" ? "Low" : "High"}
           </button>
-          <button className={"pill " + (inspector ? "on" : "")} onClick={() => setInspector(i => !i)}>🔬 Inspector</button>
+          {mode === "lab" && <button className={"pill " + (inspector ? "on" : "")} onClick={() => setInspector(i => !i)}>🔬 Inspector</button>}
           <a className="pill" href={env.atlasUrl} target="_blank" rel="noreferrer">Roadschool Atlas ↗</a>
         </div>
       </header>
