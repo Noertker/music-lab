@@ -18,11 +18,12 @@ import {
 import { MusicScene } from "./scene/MusicScene";
 import { stringModel, wheelModel } from "./scene/models";
 import { sceneStore, type Graphics } from "./sceneStore";
-import { play, unlockAudio } from "./audio/webAudio";
+import { play, stopAll, unlockAudio } from "./audio/webAudio";
 import { env, prefs, progressStore } from "./progress";
 import { WalkthroughCard, type Result } from "./ui/WalkthroughCard";
 import { ExplorerPicker } from "./ui/ExplorerPicker";
 import { Inspector } from "./ui/Inspector";
+import { Studio } from "./studio/Studio";
 
 const defaultGraphics = (): Graphics => {
   const weak = (navigator.hardwareConcurrency || 4) <= 4;
@@ -41,6 +42,8 @@ export default function App() {
   const [experimentId, setExperimentId] = useState(EXPERIMENTS[0].id);
   const [graphics, setGraphics] = useState<Graphics>(() => (prefs.get("graphics") as Graphics) || defaultGraphics());
   const [inspector, setInspector] = useState(false);
+  const [mode, setMode] = useState<"lab" | "studio">(() => (prefs.get("mode") === "studio" ? "studio" : "lab"));
+  const switchMode = (m: "lab" | "studio") => { stopAll(); setMode(m); prefs.set("mode", m); };
 
   const [mastery, setMastery] = useState<SkillMastery | null>(null);
   const [level, setLevel] = useState<0 | 1 | 2>(0);
@@ -134,8 +137,11 @@ export default function App() {
       <header className="topbar">
         <div className="brand">🎵 Music Lab</div>
         <nav className="experiments">
+          <button className={mode === "studio" ? "active" : ""} onClick={() => switchMode(mode === "studio" ? "lab" : "studio")} title="Chord charts, song player and scale maps">
+            🎹 Studio
+          </button>
           {EXPERIMENTS.map(ex => (
-            <button key={ex.id} className={ex.id === experimentId ? "active" : ""} onClick={() => setExperimentId(ex.id)} title={ex.blurb}>
+            <button key={ex.id} className={mode === "lab" && ex.id === experimentId ? "active" : ""} onClick={() => { setExperimentId(ex.id); if (mode !== "lab") switchMode("lab"); }} title={ex.blurb}>
               {ex.emoji} {ex.title}
             </button>
           ))}
@@ -173,6 +179,9 @@ export default function App() {
         </div>
       </header>
 
+      {mode === "studio" && <Studio />}
+
+      {mode === "lab" && <>
       <WalkthroughCard
         key={`${problem.experimentId}-${problem.tier}-${problem.seed}`}
         problem={problem}
@@ -202,6 +211,7 @@ export default function App() {
       </ul>
 
       {inspector && <Inspector problem={problem} value={value} mastery={mastery} lastAttempt={lastAttempt} />}
+      </>}
 
       {pickerOpen && (
         <ExplorerPicker

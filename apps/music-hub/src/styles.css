@@ -30,6 +30,7 @@ button, select, input { font: inherit; color: inherit; }
   padding: 0.45rem 0.8rem;
   background: linear-gradient(to bottom, rgba(11, 16, 32, 0.92), rgba(11, 16, 32, 0));
   pointer-events: none;
+  z-index: 5;
 }
 .topbar > * { pointer-events: auto; }
 .brand { font-weight: 800; font-size: 1.1rem; }

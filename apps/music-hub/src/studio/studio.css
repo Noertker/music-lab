@@ -1,0 +1,70 @@
+/* Studio: a scrollable reference page over the (still mounted) 3D canvas. */
+.studio { position: absolute; inset: 0; padding-top: 3.4rem; overflow: auto; background: rgba(2, 6, 23, 0.94); }
+.studio-screen { max-width: 940px; margin: 0 auto; padding: 0.5rem 1rem 3rem; display: grid; gap: 0.7rem; }
+.studio-tabs { display: flex; gap: 0.4rem; }
+.studio-tabs button { flex: 1; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 0.55rem; font-weight: 800; cursor: pointer; }
+.studio-tabs button.on { border-color: var(--gold); color: var(--gold); }
+
+.eyebrow { color: var(--muted); font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 800; margin-right: 0.3rem; }
+.keybar, .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; }
+.keypill { width: 2.4rem; height: 2.4rem; border-radius: 8px; border: 0; background: #1e293b; font-weight: 800; cursor: pointer; }
+.keypill.more { opacity: 0.7; }
+.keypill.on { background: var(--teal); color: #020617; opacity: 1; }
+.chip { background: #1e293b; border: 0; border-radius: 8px; padding: 0.4rem 0.75rem; font-weight: 700; cursor: pointer; color: var(--muted); }
+.chip.on { background: #f3b73f; color: #020617; }
+.gap { flex: 1; }
+.push { margin-left: auto; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--muted); font-size: 0.82rem; }
+.sub { color: var(--muted); }
+
+.panel { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 1rem; }
+.degrees { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem; }
+.degree { display: grid; justify-items: center; padding: 0.45rem 0; border-radius: 10px; border: 1px solid #1e293b; background: #1e293b; cursor: pointer; }
+.degree.on { background: #f3b73f; border-color: #f3b73f; color: #020617; }
+.roman { color: var(--teal); font-weight: 800; font-size: 0.75rem; }
+.degree.on .roman { color: #334155; }
+.sym { font-weight: 800; font-size: 1rem; }
+.big.sym { font-size: 2rem; }
+.big.roman { font-size: 1rem; }
+.chord-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; margin-bottom: 0.7rem; }
+.instruments { display: grid; justify-items: center; gap: 0.9rem; }
+.frets { display: flex; gap: 1.5rem; align-items: flex-end; flex-wrap: wrap; justify-content: center; }
+.hscroll { overflow-x: auto; }
+.degchip { border: 1px solid; border-radius: 10px; padding: 0.35rem 0.7rem; font-weight: 700; }
+.degchip.root { border-color: var(--teal); }
+.degchip.root b { color: var(--teal); }
+.degchip.pent { border-color: #f3b73f; }
+.degchip.pent b { color: #f3b73f; }
+.degchip.extra { border-color: #334155; }
+
+.song-head { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+.part { color: var(--teal); text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; font-weight: 800; }
+.chord-now { display: flex; align-items: baseline; gap: 0.5rem; }
+.beats { display: flex; gap: 0.45rem; margin-left: auto; }
+.beat { width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: #1e293b; color: #64748b; font-weight: 800; }
+.beat.one { background: #f3b73f; color: #06231f; }
+.beat.on { background: var(--teal); color: #06231f; }
+.seg { display: grid; text-align: left; gap: 0.1rem; background: #1e293b; border: 1px solid #1e293b; border-radius: 10px; padding: 0.45rem 0.75rem; cursor: pointer; }
+.seg small { color: #64748b; }
+.seg.on { background: #f3b73f; border-color: #f3b73f; color: #020617; }
+.seg.on small { color: #334155; }
+
+/* printable key chart (replaces the hand-made PDF guides, any key) */
+.print-sheet { display: none; }
+@media print {
+  @page { size: letter; margin: 0.45in; }
+  html, body, #root, .app { height: auto !important; overflow: visible !important; background: #fff !important; color: #0f172a !important; }
+  .app > :not(.studio) { display: none !important; }
+  .studio { position: static; padding: 0; background: #fff; overflow: visible; }
+  .studio-screen { display: none !important; }
+  .print-sheet { display: block; font-family: "Nunito", "Segoe UI", sans-serif; }
+  .print-sheet h1 { margin: 0 0 0.1rem; font-size: 20pt; }
+  .print-sub { margin: 0 0 0.6rem; color: #475569; font-size: 9.5pt; }
+  .print-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35in 0.3in; }
+  .print-card { break-inside: avoid; border: 1px solid #cbd5e1; border-radius: 10px; padding: 0.12in; }
+  .print-card-head { margin-bottom: 0.08in; font-size: 13pt; }
+  .print-card .roman { color: #0f766e; }
+  .print-card .mono { color: #475569; }
+  .print-card .frets { gap: 0.2in; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

@@ -13,6 +13,8 @@ export * from "./progress/contract.ts";
 export * from "./progress/mastery.ts";
 export * from "./progress/localStore.ts";
 export * from "./audio/player.ts";
+export * from "./diagrams.ts";
+export * from "./demoSong.ts";
 
 import { beatWheel } from "./problems/beatWheel.ts";
 import { singingString } from "./problems/singingString.ts";

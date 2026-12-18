@@ -47,6 +47,13 @@ export function play(cues: SoundCue[]): Playback {
   return current;
 }
 
+/** Schedule cues at an absolute audio-clock time without stopping other sound
+ * (used by the song player's look-ahead scheduler). */
+export function scheduleAt(cues: SoundCue[], startAt: number): Playback {
+  const c = context();
+  return playCues(c as unknown as AudioContextLike, cues, { destination: analyser, samples, startAt });
+}
+
 export function stopAll() {
   current?.stop();
   current = null;

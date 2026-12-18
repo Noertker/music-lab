@@ -42,6 +42,8 @@ export type PlayOptions = {
   samples?: Partial<Record<"kick" | "snare", any>>;
   volume?: number;
   leadIn?: number;
+  /** Absolute audio-clock start time (for look-ahead scheduling, e.g. the song player). */
+  startAt?: number;
 };
 
 export function playCues(ctx: AudioContextLike, cues: SoundCue[], opts: PlayOptions = {}): Playback {
@@ -51,7 +53,7 @@ export function playCues(ctx: AudioContextLike, cues: SoundCue[], opts: PlayOpti
 
   const sources: SourceLike[] = [];
   const events: PlayedEvent[] = [];
-  const t0 = ctx.currentTime + (opts.leadIn ?? 0.08);
+  const t0 = opts.startAt ?? ctx.currentTime + (opts.leadIn ?? 0.08);
   let end = t0;
 
   const env = (t: number, dur: number, peak: number) => {

@@ -96,3 +96,41 @@ test("player schedules every hit on the audio clock", () => {
   assert.ok(Math.abs(pb.events[1].time - pb.events[0].time - 0.5) < 1e-9); // step 4 at 120 BPM = one beat
   assert.ok(pb.endTime > pb.startTime);
 });
+
+import { pianoDiagram, chordChartDiagram, scaleMapDiagram, bassChordStrings, pianoOnePosition, guitarVoicing, KEYS, DEMO_SONG, songSegments, flattenSong } from "../src/index.ts";
+
+test("instrument diagrams: every key and degree draws inside the fixed keyboard", () => {
+  for (const k of KEYS)
+    for (let d = 1; d <= 7; d++) {
+      const notes = pianoOnePosition(k.name, d);
+      const dia = pianoDiagram(notes);
+      const fingers = dia.shapes.filter(s => s.t === "text");
+      assert.equal(fingers.length, 3, `${k.name} ${d}: 3 finger numbers on the keyboard`);
+      assert.equal(dia.w, 15 * 20); // A3..A5 = 15 white keys, same width every chord
+      const g = guitarVoicing(k.name, d);
+      assert.ok(chordChartDiagram(g.strings, g.rootPc, 6).shapes.length > 10);
+      const b = bassChordStrings(k.name, d);
+      assert.equal(b.strings.filter(s => !s.muted).length, 1);
+    }
+});
+
+test("pentatonic jam overlay marks the other scale tones", () => {
+  const dia = pianoDiagram(pianoOnePosition("C", 1), { pentKey: "C" });
+  const rings = dia.shapes.filter(s => s.t === "circle" && s.fill === "none");
+  assert.ok(rings.length > 0);
+});
+
+test("scale map: C major pentatonic, standard tuning, frets 0-12", () => {
+  const dots = (major: boolean) => scaleMapDiagram(0, "standard", major, "deg", false).shapes.filter(s => s.t === "circle" && s.r === 10).length;
+  assert.ok(dots(true) > dots(false));
+  // 5 of 12 pitch classes on 6 strings x 13 frets: 78 * 5/12 ≈ 32.5
+  assert.ok(dots(false) >= 30 && dots(false) <= 35, String(dots(false)));
+});
+
+test("demo song: 28 bars in Verse/Chorus/Bridge/Chorus", () => {
+  const bars = flattenSong(DEMO_SONG);
+  const segs = songSegments(DEMO_SONG);
+  assert.equal(bars.length, 28);
+  assert.equal(segs.at(-1)!.start + segs.at(-1)!.count, bars.length);
+  assert.deepEqual(segs.map(s => s.name), ["Verse", "Chorus", "Bridge", "Chorus"]);
+});
